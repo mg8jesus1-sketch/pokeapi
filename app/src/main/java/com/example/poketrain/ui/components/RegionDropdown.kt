@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -28,7 +31,7 @@ fun RegionDropdown(selected: String, onSelect: (String) -> Unit) {
             value = selected,
             onValueChange = {},
             readOnly = true,
-            label = { Text("Región") },
+            label = { Text(stringResource(R.string.label_region)) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             modifier = Modifier
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)

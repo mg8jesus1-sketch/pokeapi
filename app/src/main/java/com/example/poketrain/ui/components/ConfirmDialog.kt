@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -30,7 +33,7 @@ fun ConfirmDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancelar")
+                Text(stringResource(R.string.action_cancel))
             }
         }
     )

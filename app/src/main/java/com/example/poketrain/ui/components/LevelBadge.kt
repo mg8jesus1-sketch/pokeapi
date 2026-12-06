@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -17,7 +20,7 @@ fun LevelBadge(nivel: Int) {
         color = MaterialTheme.colorScheme.tertiaryContainer
     ) {
         Text(
-            text = "Nv. " + nivel,
+            text = stringResource(R.string.level_badge, nivel),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onTertiaryContainer,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)

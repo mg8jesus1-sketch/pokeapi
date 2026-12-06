@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
@@ -23,10 +26,10 @@ fun DeleteAccountDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Default.Warning, contentDescription = null) },
-        title = { Text("Eliminar mi cuenta") },
+        title = { Text(stringResource(R.string.delete_account_title)) },
         text = {
             Column {
-                Text("Se borrarán tu cuenta y todos tus Pokémon. Escribe ELIMINAR para confirmar.")
+                Text(stringResource(R.string.delete_account_message))
                 OutlinedTextField(
                     value = texto,
                     onValueChange = { texto = it },
@@ -36,11 +39,11 @@ fun DeleteAccountDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
         },
         confirmButton = {
             TextButton(onClick = onConfirm, enabled = texto == "ELIMINAR") {
-                Text("Eliminar", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancelar") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
 }

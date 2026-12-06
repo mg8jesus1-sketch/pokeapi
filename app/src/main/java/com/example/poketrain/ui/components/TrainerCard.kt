@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,7 +48,7 @@ fun TrainerCard(trainer: TrainerDto, isMe: Boolean, onClick: () -> Unit) {
                             color = MaterialTheme.colorScheme.primaryContainer
                         ) {
                             Text(
-                                text = "Tú",
+                                text = stringResource(R.string.trainer_you),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -55,12 +58,13 @@ fun TrainerCard(trainer: TrainerDto, isMe: Boolean, onClick: () -> Unit) {
                 }
 
                 Text(
-                    text = trainer.region + " · " + total + " Pokémon",
+                    text = stringResource(R.string.trainer_region_count, trainer.region, total),
                     style = MaterialTheme.typography.bodyMedium
                 )
 
                 if (pokemon.isEmpty()) {
-                    Text("Aún sin Pokémon", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.trainer_no_pokemon),
+                        style = MaterialTheme.typography.bodySmall)
                 } else {
                     // Hasta 4 mini imágenes y "+N" si hay más
                     Row(
