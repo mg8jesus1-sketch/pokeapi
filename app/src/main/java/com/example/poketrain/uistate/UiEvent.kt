@@ -1,4 +1,5 @@
 package com.example.poketrain.uistate
 
-class UiEvent {
+sealed interface UiEvent {
+    data class ShowMessage(val message: String) : UiEvent
 }
