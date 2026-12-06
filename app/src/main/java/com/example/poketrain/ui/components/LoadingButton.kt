@@ -12,10 +12,15 @@ import androidx.compose.ui.unit.dp
 
 // Botón de ancho completo; se deshabilita y muestra carga mientras isLoading
 @Composable
-fun LoadingButton(text: String, isLoading: Boolean, onClick: () -> Unit) {
+fun LoadingButton(
+    text: String,
+    isLoading: Boolean,
+    onClick: () -> Unit,
+    enabled: Boolean = true
+) {
     Button(
         onClick = onClick,
-        enabled = !isLoading,
+        enabled = enabled && !isLoading,
         modifier = Modifier.fillMaxWidth().height(56.dp)
     ) {
         if (isLoading) {
