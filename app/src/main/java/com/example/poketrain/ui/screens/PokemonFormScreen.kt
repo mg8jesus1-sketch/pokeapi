@@ -33,11 +33,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.poketrain.R
 import com.example.poketrain.ui.components.ConfirmDialog
 import com.example.poketrain.ui.components.ErrorView
 import com.example.poketrain.ui.components.LevelBadge
@@ -83,9 +85,9 @@ fun PokemonFormScreen(
 
     if (showDiscard) {
         ConfirmDialog(
-            title = "¿Descartar cambios?",
-            message = "Los cambios que hiciste no se guardarán.",
-            confirmText = "Descartar",
+            title = stringResource(R.string.discard_title),
+            message = stringResource(R.string.discard_message),
+            confirmText = stringResource(R.string.action_discard),
             onConfirm = {
                 showDiscard = false
                 onBack()
@@ -111,7 +113,14 @@ fun PokemonFormContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (isEditing) "Editar Pokémon" else "Capturar Pokémon") },
+                title = {
+                    Text(
+                        stringResource(
+                            if (isEditing) R.string.form_title_edit
+                            else R.string.form_title_create
+                        )
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onClose) {
                         Icon(Icons.Default.Close, contentDescription = null)
@@ -122,7 +131,11 @@ fun PokemonFormContent(
     ) { padding ->
         when {
             state.isLoadingInitial -> LoadingView()
-            state.loadError != null -> ErrorView(message = state.loadError, onButtonClick = onRetry)
+            state.loadError != null -> ErrorView(
+                message = state.loadError,
+                onButtonClick = onRetry
+            )
+
             else -> Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -135,13 +148,17 @@ fun PokemonFormContent(
                 OutlinedTextField(
                     value = state.nombre,
                     onValueChange = onNombreChange,
-                    label = { Text("Nombre") },
+                    label = {
+                        Text(stringResource(R.string.label_name))
+                    },
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.Words,
                         imeAction = ImeAction.Next
                     ),
                     isError = state.fieldErrors.containsKey("nombre"),
-                    supportingText = { state.fieldErrors["nombre"]?.let { Text(it) } },
+                    supportingText = {
+                        state.fieldErrors["nombre"]?.let { Text(it) }
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -158,7 +175,7 @@ fun PokemonFormContent(
                         ) {
                             Icon(Icons.Default.Info, contentDescription = null)
                             Text(
-                                text = "El tipo y la imagen se completan desde PokéAPI si el Pokémon existe.",
+                                text = stringResource(R.string.form_info),
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.padding(start = 8.dp)
                             )
@@ -169,9 +186,13 @@ fun PokemonFormContent(
                 OutlinedTextField(
                     value = state.tipo,
                     onValueChange = onTipoChange,
-                    label = { Text("Tipo (ej. fire o grass,poison)") },
+                    label = {
+                        Text(stringResource(R.string.form_type_label))
+                    },
                     isError = state.fieldErrors.containsKey("tipo"),
-                    supportingText = { state.fieldErrors["tipo"]?.let { Text(it) } },
+                    supportingText = {
+                        state.fieldErrors["tipo"]?.let { Text(it) }
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -179,7 +200,10 @@ fun PokemonFormContent(
                 // Chips que rellenan el tipo con un toque
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("fire", "water", "grass", "electric").forEach { tipo ->
-                        SuggestionChip(onClick = { onTipoChange(tipo) }, label = { Text(tipo) })
+                        SuggestionChip(
+                            onClick = { onTipoChange(tipo) },
+                            label = { Text(tipo) }
+                        )
                     }
                 }
 
@@ -188,17 +212,26 @@ fun PokemonFormContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("Nivel", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(R.string.form_level),
+                        style = MaterialTheme.typography.titleMedium
+                    )
                     LevelBadge(state.nivel)
                 }
+
                 Slider(
                     value = state.nivel.toFloat(),
                     onValueChange = { onNivelChange(it.toInt()) },
                     valueRange = 1f..100f,
                     steps = 98
                 )
+
                 state.fieldErrors["nivel"]?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        it,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
 
                 if (state.errorMessage != null) {
@@ -210,7 +243,10 @@ fun PokemonFormContent(
                 }
 
                 LoadingButton(
-                    text = if (isEditing) "Guardar cambios" else "Capturar",
+                    text = stringResource(
+                        if (isEditing) R.string.action_save_changes
+                        else R.string.action_capture
+                    ),
                     isLoading = state.isLoading,
                     onClick = onSaveClick,
                     enabled = !isEditing || state.hasChanges

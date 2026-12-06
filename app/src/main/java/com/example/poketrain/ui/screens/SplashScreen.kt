@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,8 +65,8 @@ fun SplashScreen(
                 }
             }
             Spacer(Modifier.height(24.dp))
-            Text("PokéTrainer", style = MaterialTheme.typography.displaySmall, color = colorTexto)
-            Text("Atrápalos a todos", style = MaterialTheme.typography.bodyMedium, color = colorTexto)
+            Text(stringResource(R.string.splash_title), style = MaterialTheme.typography.displaySmall, color = colorTexto)
+            Text(stringResource(R.string.splash_tagline), style = MaterialTheme.typography.bodyMedium, color = colorTexto)
             Spacer(Modifier.height(32.dp))
             LinearProgressIndicator(
                 modifier = Modifier.fillMaxWidth(0.5f),
@@ -71,7 +74,7 @@ fun SplashScreen(
                 trackColor = colorTexto.copy(alpha = 0.3f)
             )
             Spacer(Modifier.height(8.dp))
-            Text("Revisando tu sesión…", style = MaterialTheme.typography.bodySmall, color = colorTexto)
+            Text(stringResource(R.string.splash_checking), style = MaterialTheme.typography.bodySmall, color = colorTexto)
         }
     }
 }

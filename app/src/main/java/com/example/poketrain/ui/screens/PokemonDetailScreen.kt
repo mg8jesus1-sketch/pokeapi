@@ -43,10 +43,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.poketrain.R
 import com.example.poketrain.data.remote.dto.PokemonDto
 import com.example.poketrain.ui.components.ConfirmDialog
 import com.example.poketrain.ui.components.ErrorView
@@ -90,10 +92,13 @@ fun PokemonDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Detalle") },
+                title = { Text(stringResource(R.string.detail_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = null
+                        )
                     }
                 },
                 actions = {
@@ -111,27 +116,44 @@ fun PokemonDetailScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
-        Box(modifier = Modifier.padding(padding).fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .padding(padding)
+                .fillMaxSize()
+        ) {
             when (val s = state) {
                 UiState.Loading -> LoadingView()
+
                 is UiState.Error -> {
                     if (s.code == 404) {
-                        ErrorView("Este Pokémon ya no existe", onButtonClick = onBack, buttonText = "Volver")
+                        ErrorView(
+                            stringResource(R.string.pokemon_not_found),
+                            onButtonClick = onBack,
+                            buttonText = stringResource(R.string.action_back)
+                        )
                     } else {
-                        ErrorView(s.message, onButtonClick = viewModel::load)
+                        ErrorView(
+                            s.message,
+                            onButtonClick = viewModel::load
+                        )
                     }
                 }
-                is UiState.Success -> PokemonDetailContent(s.data, onTrainerClick)
+
+                is UiState.Success -> PokemonDetailContent(
+                    s.data,
+                    onTrainerClick
+                )
             }
         }
     }
 
     val pokemon = (state as? UiState.Success)?.data
+
     if (showDialog && pokemon != null) {
         ConfirmDialog(
-            title = "¿Liberar a " + pokemon.nombre + "?",
-            message = "Esta acción no se puede deshacer.",
-            confirmText = "Liberar",
+            title = stringResource(R.string.release_title, pokemon.nombre),
+            message = stringResource(R.string.release_message),
+            confirmText = stringResource(R.string.action_release),
             onConfirm = {
                 showDialog = false
                 viewModel.release()
@@ -143,12 +165,17 @@ fun PokemonDetailScreen(
 
 // Solo dibuja
 @Composable
-fun PokemonDetailContent(pokemon: PokemonDto, onTrainerClick: (Int) -> Unit) {
+fun PokemonDetailContent(
+    pokemon: PokemonDto,
+    onTrainerClick: (Int) -> Unit
+) {
     val tipos = pokemon.listaTipos()
     val colorPrincipal = colorDelTipo(tipos.firstOrNull() ?: "")
 
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // Encabezado con el color del primer tipo
@@ -157,7 +184,10 @@ fun PokemonDetailContent(pokemon: PokemonDto, onTrainerClick: (Int) -> Unit) {
                 .fillMaxWidth()
                 .background(
                     colorPrincipal.copy(alpha = 0.2f),
-                    RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp)
+                    RoundedCornerShape(
+                        bottomStart = 32.dp,
+                        bottomEnd = 32.dp
+                    )
                 )
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -169,30 +199,52 @@ fun PokemonDetailContent(pokemon: PokemonDto, onTrainerClick: (Int) -> Unit) {
                     .background(MaterialTheme.colorScheme.surface),
                 contentAlignment = Alignment.Center
             ) {
-                PokemonSprite(spriteUrl = pokemon.sprite_url, size = 168.dp)
+                PokemonSprite(
+                    spriteUrl = pokemon.sprite_url,
+                    size = 168.dp
+                )
             }
+
             Text(
                 text = pokemon.nombre,
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 12.dp)
             )
+
             Row(
                 modifier = Modifier.padding(top = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                tipos.forEach { tipo -> TypeChip(tipo) }
+                tipos.forEach { tipo ->
+                    TypeChip(tipo)
+                }
             }
         }
 
         // Tarjeta de nivel
         Card(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            )
         ) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Nivel", style = MaterialTheme.typography.labelLarge)
-                Text(pokemon.nivel.toString() + " / 100", style = MaterialTheme.typography.titleLarge)
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    stringResource(R.string.form_level),
+                    style = MaterialTheme.typography.labelLarge
+                )
+
+                Text(
+                    stringResource(R.string.level_of_max, pokemon.nivel),
+                    style = MaterialTheme.typography.titleLarge
+                )
+
                 LinearProgressIndicator(
                     progress = { pokemon.nivel / 100f },
                     modifier = Modifier.fillMaxWidth()
@@ -201,24 +253,55 @@ fun PokemonDetailContent(pokemon: PokemonDto, onTrainerClick: (Int) -> Unit) {
         }
 
         // Datos del entrenador y fecha
-        OutlinedCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        OutlinedCard(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+        ) {
             ListItem(
-                overlineContent = { Text("Entrenador") },
-                headlineContent = { Text(pokemon.trainer?.name ?: "Entrenador #" + pokemon.user_id) },
-                trailingContent = {
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                overlineContent = {
+                    Text(stringResource(R.string.detail_trainer))
                 },
-                modifier = Modifier.clickable { onTrainerClick(pokemon.user_id) }
+                headlineContent = {
+                    Text(
+                        pokemon.trainer?.name
+                            ?: stringResource(
+                                R.string.trainer_number,
+                                pokemon.user_id
+                            )
+                    )
+                },
+                trailingContent = {
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null
+                    )
+                },
+                modifier = Modifier.clickable {
+                    onTrainerClick(pokemon.user_id)
+                }
             )
+
             HorizontalDivider()
+
             ListItem(
-                overlineContent = { Text("Región") },
-                headlineContent = { Text(pokemon.trainer?.region ?: "-") }
+                overlineContent = {
+                    Text(stringResource(R.string.label_region))
+                },
+                headlineContent = {
+                    Text(pokemon.trainer?.region ?: "-")
+                }
             )
+
             HorizontalDivider()
+
             ListItem(
-                overlineContent = { Text("Capturado") },
-                headlineContent = { Text(fechaCompleta(pokemon.created_at)) }
+                overlineContent = {
+                    Text(stringResource(R.string.detail_captured))
+                },
+                headlineContent = {
+                    Text(fechaCompleta(pokemon.created_at))
+                }
             )
         }
     }

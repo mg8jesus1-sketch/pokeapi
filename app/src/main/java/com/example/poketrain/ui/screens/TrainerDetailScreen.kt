@@ -30,9 +30,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.poketrain.R
 import com.example.poketrain.data.remote.dto.TrainerDto
 import com.example.poketrain.ui.components.ErrorView
 import com.example.poketrain.ui.components.LoadingView
@@ -54,7 +56,8 @@ fun TrainerDetailScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val myId by viewModel.myTrainerId.collectAsStateWithLifecycle()
 
-    val titulo = (state as? UiState.Success)?.data?.name ?: "Entrenador"
+    val titulo = (state as? UiState.Success)?.data?.name
+        ?: stringResource(R.string.detail_trainer)
 
     Scaffold(
         topBar = {
@@ -62,22 +65,38 @@ fun TrainerDetailScreen(
                 title = { Text(titulo) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = null
+                        )
                     }
                 }
             )
         }
     ) { padding ->
-        Box(modifier = Modifier.padding(padding).fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .padding(padding)
+                .fillMaxSize()
+        ) {
             when (val s = state) {
                 UiState.Loading -> LoadingView()
+
                 is UiState.Error -> {
                     if (s.code == 404) {
-                        ErrorView("Entrenador no encontrado", onButtonClick = onBack, buttonText = "Volver")
+                        ErrorView(
+                            stringResource(R.string.trainer_not_found),
+                            onButtonClick = onBack,
+                            buttonText = stringResource(R.string.action_back)
+                        )
                     } else {
-                        ErrorView(s.message, onButtonClick = viewModel::load)
+                        ErrorView(
+                            s.message,
+                            onButtonClick = viewModel::load
+                        )
                     }
                 }
+
                 is UiState.Success -> TrainerDetailContent(
                     trainer = s.data,
                     isMe = s.data.id == myId,
@@ -114,11 +133,21 @@ fun TrainerDetailContent(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 TrainerAvatar(name = trainer.name, size = 88.dp)
-                Text(trainer.name, style = MaterialTheme.typography.headlineSmall)
+
+                Text(
+                    trainer.name,
+                    style = MaterialTheme.typography.headlineSmall
+                )
+
                 AssistChip(
                     onClick = {},
                     label = { Text(trainer.region) },
-                    leadingIcon = { Icon(Icons.Default.LocationOn, contentDescription = null) }
+                    leadingIcon = {
+                        Icon(
+                            Icons.Default.LocationOn,
+                            contentDescription = null
+                        )
+                    }
                 )
             }
         }
@@ -127,19 +156,39 @@ fun TrainerDetailContent(
         item(span = { GridItemSpan(maxLineSpan) }) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
             ) {
                 Row(modifier = Modifier.padding(16.dp)) {
-                    Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
                         Text(
                             (trainer.pokemon_count ?: pokemon.size).toString(),
                             style = MaterialTheme.typography.titleLarge
                         )
-                        Text("Pokémon", style = MaterialTheme.typography.bodyMedium)
+
+                        Text(
+                            stringResource(R.string.stat_pokemon),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
                     }
-                    Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(mesYAnio(trainer.created_at), style = MaterialTheme.typography.titleLarge)
-                        Text("Entrenador desde", style = MaterialTheme.typography.bodyMedium)
+
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            mesYAnio(trainer.created_at),
+                            style = MaterialTheme.typography.titleLarge
+                        )
+
+                        Text(
+                            stringResource(R.string.stat_since),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
                     }
                 }
             }
@@ -148,20 +197,29 @@ fun TrainerDetailContent(
         // Botón solo si es mi propio perfil
         if (isMe) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                FilledTonalButton(onClick = onEditProfile, modifier = Modifier.fillMaxWidth()) {
-                    Text("Editar perfil")
+                FilledTonalButton(
+                    onClick = onEditProfile,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.action_edit_profile))
                 }
             }
         }
 
         if (pokemon.isEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Text("Aún sin Pokémon", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    stringResource(R.string.trainer_no_pokemon),
+                    style = MaterialTheme.typography.bodyLarge
+                )
             }
         }
 
         items(pokemon, key = { it.id }) { p ->
-            PokemonMiniCard(pokemon = p, onClick = { onPokemonClick(p.id) })
+            PokemonMiniCard(
+                pokemon = p,
+                onClick = { onPokemonClick(p.id) }
+            )
         }
     }
 }

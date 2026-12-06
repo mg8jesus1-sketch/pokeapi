@@ -18,9 +18,11 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.poketrain.R
 import com.example.poketrain.ui.components.EmptyView
 import com.example.poketrain.ui.components.ErrorView
 import com.example.poketrain.ui.components.LoadingView
@@ -40,22 +42,38 @@ fun TrainerListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Entrenadores") },
+                title = {
+                    Text(stringResource(R.string.nav_trainers))
+                },
                 actions = {
                     IconButton(onClick = viewModel::load) {
-                        Icon(Icons.Default.Refresh, contentDescription = null)
+                        Icon(
+                            Icons.Default.Refresh,
+                            contentDescription = null
+                        )
                     }
                 }
             )
         }
     ) { padding ->
-        Box(modifier = Modifier.padding(padding).fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .padding(padding)
+                .fillMaxSize()
+        ) {
             when (val s = state) {
                 UiState.Loading -> LoadingView()
-                is UiState.Error -> ErrorView(message = s.message, onButtonClick = viewModel::load)
+
+                is UiState.Error -> ErrorView(
+                    message = s.message,
+                    onButtonClick = viewModel::load
+                )
+
                 is UiState.Success -> {
                     if (s.data.isEmpty()) {
-                        EmptyView(message = "Aún no hay entrenadores registrados")
+                        EmptyView(
+                            message = stringResource(R.string.trainers_empty)
+                        )
                     } else {
                         LazyColumn(
                             contentPadding = PaddingValues(16.dp),
@@ -65,7 +83,9 @@ fun TrainerListScreen(
                                 TrainerCard(
                                     trainer = trainer,
                                     isMe = trainer.id == myId,
-                                    onClick = { onTrainerClick(trainer.id) }
+                                    onClick = {
+                                        onTrainerClick(trainer.id)
+                                    }
                                 )
                             }
                         }

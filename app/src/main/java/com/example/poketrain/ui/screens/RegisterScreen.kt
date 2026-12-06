@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -75,7 +78,7 @@ fun RegisterContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Crear cuenta") },
+                title = { Text(stringResource(R.string.register_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
@@ -96,7 +99,7 @@ fun RegisterContent(
             OutlinedTextField(
                 value = state.name,
                 onValueChange = onNameChange,
-                label = { Text("Nombre") },
+                label = { Text(stringResource(R.string.label_name)) },
                 leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                 isError = state.fieldErrors.containsKey("name"),
@@ -108,7 +111,7 @@ fun RegisterContent(
             OutlinedTextField(
                 value = state.email,
                 onValueChange = onEmailChange,
-                label = { Text("Email") },
+                label = { Text(stringResource(R.string.label_email)) },
                 leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                 isError = state.fieldErrors.containsKey("email"),
@@ -122,14 +125,14 @@ fun RegisterContent(
             PasswordField(
                 value = state.password,
                 onValueChange = onPasswordChange,
-                label = "Contraseña",
+                label = stringResource(R.string.label_password),
                 error = state.fieldErrors["password"]
             )
 
             PasswordField(
                 value = state.passwordConfirmation,
                 onValueChange = onPasswordConfirmationChange,
-                label = "Confirmar contraseña",
+                label = stringResource(R.string.label_confirm_password),
                 error = state.fieldErrors["password_confirmation"],
                 imeAction = ImeAction.Done,
                 onDone = onRegisterClick
@@ -143,7 +146,11 @@ fun RegisterContent(
                 )
             }
 
-            LoadingButton(text = "Crear cuenta", isLoading = state.isLoading, onClick = onRegisterClick)
+            LoadingButton(
+                text = stringResource(R.string.register_title),
+                isLoading = state.isLoading,
+                onClick = onRegisterClick
+            )
         }
     }
 }
