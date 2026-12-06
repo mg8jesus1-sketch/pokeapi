@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize

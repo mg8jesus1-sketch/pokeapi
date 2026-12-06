@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -35,26 +38,27 @@ fun colorDelTipo(tipo: String): Color {
 }
 
 // Nombre en español. Si no se reconoce, se muestra tal cual
+@Composable
 fun etiquetaDelTipo(tipo: String): String {
     return when (tipo.lowercase()) {
-        "fire" -> "Fuego"
-        "water" -> "Agua"
-        "grass" -> "Planta"
-        "electric" -> "Eléctrico"
-        "poison" -> "Veneno"
-        "normal" -> "Normal"
-        "psychic" -> "Psíquico"
-        "ice" -> "Hielo"
-        "fighting" -> "Lucha"
-        "ground" -> "Tierra"
-        "flying" -> "Volador"
-        "bug" -> "Bicho"
-        "rock" -> "Roca"
-        "ghost" -> "Fantasma"
-        "dragon" -> "Dragón"
-        "dark" -> "Siniestro"
-        "steel" -> "Acero"
-        "fairy" -> "Hada"
+        "fire" -> stringResource(R.string.type_fire)
+        "water" -> stringResource(R.string.type_water)
+        "grass" -> stringResource(R.string.type_grass)
+        "electric" -> stringResource(R.string.type_electric)
+        "poison" -> stringResource(R.string.type_poison)
+        "normal" -> stringResource(R.string.type_normal)
+        "psychic" -> stringResource(R.string.type_psychic)
+        "ice" -> stringResource(R.string.type_ice)
+        "fighting" -> stringResource(R.string.type_fighting)
+        "ground" -> stringResource(R.string.type_ground)
+        "flying" -> stringResource(R.string.type_flying)
+        "bug" -> stringResource(R.string.type_bug)
+        "rock" -> stringResource(R.string.type_rock)
+        "ghost" -> stringResource(R.string.type_ghost)
+        "dragon" -> stringResource(R.string.type_dragon)
+        "dark" -> stringResource(R.string.type_dark)
+        "steel" -> stringResource(R.string.type_steel)
+        "fairy" -> stringResource(R.string.type_fairy)
         else -> tipo
     }
 }

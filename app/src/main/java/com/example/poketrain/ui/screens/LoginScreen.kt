@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -87,12 +90,12 @@ fun LoginContent(
             PokeballPlaceholder(size = 72.dp)
             Spacer(Modifier.height(8.dp))
             Text(
-                "Bienvenido, entrenador",
+                stringResource(R.string.login_welcome),
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
-                "Inicia sesión para ver tu equipo",
+                stringResource(R.string.login_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimary
             )
@@ -112,7 +115,7 @@ fun LoginContent(
                 OutlinedTextField(
                     value = state.email,
                     onValueChange = onEmailChange,
-                    label = { Text("Email") },
+                    label = { Text(stringResource(R.string.label_email)) },
                     leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                     isError = state.fieldErrors.containsKey("email"),
@@ -124,7 +127,7 @@ fun LoginContent(
                 PasswordField(
                     value = state.password,
                     onValueChange = onPasswordChange,
-                    label = "Contraseña",
+                    label = stringResource(R.string.label_password),
                     error = state.fieldErrors["password"],
                     imeAction = ImeAction.Done,
                     onDone = onLoginClick
@@ -139,10 +142,14 @@ fun LoginContent(
                     )
                 }
 
-                LoadingButton(text = "Iniciar sesión", isLoading = state.isLoading, onClick = onLoginClick)
+                LoadingButton(
+                    text = stringResource(R.string.login_button),
+                    isLoading = state.isLoading,
+                    onClick = onLoginClick
+                )
 
                 TextButton(onClick = onRegisterClick, modifier = Modifier.fillMaxWidth()) {
-                    Text("¿No tienes cuenta? Regístrate")
+                    Text(stringResource(R.string.login_register_link))
                 }
             }
         }

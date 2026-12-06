@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 // "2026-11-24T18:00:00+00:00" -> "24/11/2026"
 fun fechaCompleta(iso: String?): String {
     if (iso == null || iso.length < 10) return "-"

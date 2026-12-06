@@ -1,6 +1,102 @@
 <resources>
     <string name="app_name">PokeTrain</string>
+
+    <!-- Pestañas -->
     <string name="nav_team">Mi equipo</string>
     <string name="nav_trainers">Entrenadores</string>
     <string name="nav_profile">Perfil</string>
+
+    <!-- Acciones comunes -->
+    <string name="action_retry">Reintentar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_capture">Capturar</string>
+    <string name="action_release">Liberar</string>
+    <string name="action_discard">Descartar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_save_changes">Guardar cambios</string>
+    <string name="action_edit_profile">Editar perfil</string>
+
+    <!-- Etiquetas de campos -->
+    <string name="label_name">Nombre</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Contraseña</string>
+    <string name="label_confirm_password">Confirmar contraseña</string>
+    <string name="label_region">Región</string>
+
+    <!-- Splash -->
+    <string name="splash_title">PokéTrainer</string>
+    <string name="splash_tagline">Atrápalos a todos</string>
+    <string name="splash_checking">Revisando tu sesión…</string>
+
+    <!-- Login y registro -->
+    <string name="login_welcome">Bienvenido, entrenador</string>
+    <string name="login_subtitle">Inicia sesión para ver tu equipo</string>
+    <string name="login_button">Iniciar sesión</string>
+    <string name="login_register_link">¿No tienes cuenta? Regístrate</string>
+    <string name="register_title">Crear cuenta</string>
+
+    <!-- Mi equipo -->
+    <string name="list_empty">Aún no has capturado ningún Pokémon</string>
+    <string name="list_empty_button">Capturar mi primer Pokémon</string>
+    <string name="release_title">¿Liberar a %1$s?</string>
+    <string name="release_message">Esta acción no se puede deshacer.</string>
+
+    <!-- Formulario capturar / editar -->
+    <string name="form_title_create">Capturar Pokémon</string>
+    <string name="form_title_edit">Editar Pokémon</string>
+    <string name="form_info">El tipo y la imagen se completan desde PokéAPI si el Pokémon existe.</string>
+    <string name="form_type_label">Tipo (ej. fire o grass,poison)</string>
+    <string name="form_level">Nivel</string>
+    <string name="discard_title">¿Descartar cambios?</string>
+    <string name="discard_message">Los cambios que hiciste no se guardarán.</string>
+
+    <!-- Detalle de Pokémon -->
+    <string name="detail_title">Detalle</string>
+    <string name="pokemon_not_found">Este Pokémon ya no existe</string>
+    <string name="detail_trainer">Entrenador</string>
+    <string name="detail_captured">Capturado</string>
+    <string name="trainer_number">Entrenador #%1$d</string>
+    <string name="level_of_max">%1$d / 100</string>
+    <string name="level_badge">Nv. %1$d</string>
+
+    <!-- Entrenadores -->
+    <string name="trainers_empty">Aún no hay entrenadores registrados</string>
+    <string name="trainer_not_found">Entrenador no encontrado</string>
+    <string name="trainer_you">Tú</string>
+    <string name="trainer_no_pokemon">Aún sin Pokémon</string>
+    <string name="trainer_region_count">%1$s · %2$d Pokémon</string>
+    <string name="stat_pokemon">Pokémon</string>
+    <string name="stat_since">Entrenador desde</string>
+
+    <!-- Perfil -->
+    <string name="profile_title">Mi perfil</string>
+    <string name="profile_email_count">%1$s · %2$d Pokémon</string>
+    <string name="logout_title">¿Cerrar sesión?</string>
+    <string name="logout_message">Tendrás que iniciar sesión de nuevo.</string>
+    <string name="logout_button">Cerrar sesión</string>
+    <string name="danger_zone">Zona de peligro</string>
+    <string name="danger_message">Al eliminar tu cuenta también se borran todos tus Pokémon.</string>
+    <string name="delete_account_title">Eliminar mi cuenta</string>
+    <string name="delete_account_message">Se borrarán tu cuenta y todos tus Pokémon. Escribe ELIMINAR para confirmar.</string>
+
+    <!-- Tipos de Pokémon -->
+    <string name="type_fire">Fuego</string>
+    <string name="type_water">Agua</string>
+    <string name="type_grass">Planta</string>
+    <string name="type_electric">Eléctrico</string>
+    <string name="type_poison">Veneno</string>
+    <string name="type_normal">Normal</string>
+    <string name="type_psychic">Psíquico</string>
+    <string name="type_ice">Hielo</string>
+    <string name="type_fighting">Lucha</string>
+    <string name="type_ground">Tierra</string>
+    <string name="type_flying">Volador</string>
+    <string name="type_bug">Bicho</string>
+    <string name="type_rock">Roca</string>
+    <string name="type_ghost">Fantasma</string>
+    <string name="type_dragon">Dragón</string>
+    <string name="type_dark">Siniestro</string>
+    <string name="type_steel">Acero</string>
+    <string name="type_fairy">Hada</string>
 </resources>

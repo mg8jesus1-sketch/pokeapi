@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -90,9 +93,9 @@ fun ProfileScreen(
 
     if (showLogout) {
         ConfirmDialog(
-            title = "¿Cerrar sesión?",
-            message = "Tendrás que iniciar sesión de nuevo.",
-            confirmText = "Cerrar sesión",
+            title = stringResource(R.string.logout_title),
+            message = stringResource(R.string.logout_message),
+            confirmText = stringResource(R.string.logout_button),
             onConfirm = {
                 showLogout = false
                 viewModel.logout()
@@ -129,7 +132,7 @@ fun ProfileContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Mi perfil") },
+                title = { Text(stringResource(R.string.profile_title)) },
                 actions = {
                     IconButton(onClick = onLogoutClick) {
                         Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null)
@@ -141,7 +144,10 @@ fun ProfileContent(
     ) { padding ->
         when {
             state.isLoading -> LoadingView()
-            state.loadError != null -> ErrorView(message = state.loadError, onButtonClick = onRetry)
+            state.loadError != null -> ErrorView(
+                message = state.loadError,
+                onButtonClick = onRetry
+            )
             else -> Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -155,10 +161,16 @@ fun ProfileContent(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TrainerAvatar(name = state.trainer?.name ?: "", size = 64.dp)
                     Column(modifier = Modifier.padding(start = 12.dp)) {
-                        Text(state.trainer?.name ?: "", style = MaterialTheme.typography.titleLarge)
                         Text(
-                            text = (state.trainer?.email ?: "") + " · " +
-                                    (state.trainer?.pokemon_count ?: 0) + " Pokémon",
+                            state.trainer?.name ?: "",
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.profile_email_count,
+                                state.trainer?.email ?: "",
+                                state.trainer?.pokemon_count ?: 0
+                            ),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -168,11 +180,15 @@ fun ProfileContent(
                 OutlinedTextField(
                     value = state.name,
                     onValueChange = onNameChange,
-                    label = { Text("Nombre") },
-                    leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                    label = { Text(stringResource(R.string.label_name)) },
+                    leadingIcon = {
+                        Icon(Icons.Default.Person, contentDescription = null)
+                    },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                     isError = state.fieldErrors.containsKey("name"),
-                    supportingText = { state.fieldErrors["name"]?.let { Text(it) } },
+                    supportingText = {
+                        state.fieldErrors["name"]?.let { Text(it) }
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -180,16 +196,26 @@ fun ProfileContent(
                 OutlinedTextField(
                     value = state.email,
                     onValueChange = onEmailChange,
-                    label = { Text("Email") },
-                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Done),
+                    label = { Text(stringResource(R.string.label_email)) },
+                    leadingIcon = {
+                        Icon(Icons.Default.Email, contentDescription = null)
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Done
+                    ),
                     isError = state.fieldErrors.containsKey("email"),
-                    supportingText = { state.fieldErrors["email"]?.let { Text(it) } },
+                    supportingText = {
+                        state.fieldErrors["email"]?.let { Text(it) }
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                RegionDropdown(selected = state.region, onSelect = onRegionChange)
+                RegionDropdown(
+                    selected = state.region,
+                    onSelect = onRegionChange
+                )
 
                 if (state.errorMessage != null) {
                     Text(
@@ -200,7 +226,7 @@ fun ProfileContent(
                 }
 
                 LoadingButton(
-                    text = "Guardar cambios",
+                    text = stringResource(R.string.action_save_changes),
                     isLoading = state.isSaving,
                     onClick = onSaveClick,
                     enabled = state.hasChanges
@@ -211,7 +237,7 @@ fun ProfileContent(
                     enabled = !state.isSaving,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Cerrar sesión")
+                    Text(stringResource(R.string.logout_button))
                 }
 
                 // Zona de peligro
@@ -221,17 +247,23 @@ fun ProfileContent(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            "Zona de peligro",
+                            stringResource(R.string.danger_zone),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.error
                         )
                         Text(
-                            "Al eliminar tu cuenta también se borran todos tus Pokémon.",
+                            stringResource(R.string.danger_message),
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.padding(vertical = 8.dp)
                         )
-                        TextButton(onClick = onDeleteClick, enabled = !state.isSaving) {
-                            Text("Eliminar mi cuenta", color = MaterialTheme.colorScheme.error)
+                        TextButton(
+                            onClick = onDeleteClick,
+                            enabled = !state.isSaving
+                        ) {
+                            Text(
+                                stringResource(R.string.delete_account_title),
+                                color = MaterialTheme.colorScheme.error
+                            )
                         }
                     }
                 }

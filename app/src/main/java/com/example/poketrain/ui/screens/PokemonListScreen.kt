@@ -1,5 +1,8 @@
 package com.example.poketrain.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.example.poketrain.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -69,7 +72,7 @@ fun PokemonListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Mi equipo") },
+                title = { Text(stringResource(R.string.nav_team)) },
                 actions = {
                     IconButton(onClick = viewModel::load) {
                         Icon(Icons.Default.Refresh, contentDescription = null)
@@ -81,7 +84,7 @@ fun PokemonListScreen(
             ExtendedFloatingActionButton(
                 onClick = onAddClick,
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Capturar") },
+                text = { Text(stringResource(R.string.action_capture)) },
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
@@ -95,8 +98,8 @@ fun PokemonListScreen(
                 is UiState.Success -> {
                     if (s.data.isEmpty()) {
                         EmptyView(
-                            message = "Aún no has capturado ningún Pokémon",
-                            buttonText = "Capturar mi primer Pokémon",
+                            message = stringResource(R.string.list_empty),
+                            buttonText = stringResource(R.string.list_empty_button),
                             onButtonClick = onAddClick
                         )
                     } else {
@@ -122,9 +125,9 @@ fun PokemonListScreen(
     val pokemon = pokemonToRelease
     if (pokemon != null) {
         ConfirmDialog(
-            title = "¿Liberar a " + pokemon.nombre + "?",
-            message = "Esta acción no se puede deshacer.",
-            confirmText = "Liberar",
+            title = stringResource(R.string.release_title, pokemon.nombre),
+            message = stringResource(R.string.release_message),
+            confirmText = stringResource(R.string.action_release),
             onConfirm = {
                 viewModel.release(pokemon)
                 pokemonToRelease = null
